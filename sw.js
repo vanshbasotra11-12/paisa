@@ -1,4 +1,4 @@
-const CACHE_NAME = "paisa-v3";
+const CACHE_NAME = "paisa-v4";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

@@ -262,18 +262,34 @@
     .cat-shopping::before { background: #e87979; }
     .cat-other::before { background: #4ade80; }
 
-    .expense-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .expense-amount { font-size: 0.98rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .expense-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .expense-amount { font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; }
 
-    .del-btn {
+    .step-btn, .edit-btn, .del-btn {
       background: transparent;
       border: 1px solid var(--border);
-      color: var(--muted);
-      width: 26px;
+      color: var(--text);
       height: 26px;
       border-radius: 7px;
-      font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .step-btn {
+      width: 26px;
+      font-size: 0.9rem;
+    }
+
+    .edit-btn {
+      color: var(--muted);
+      font-size: 0.76rem;
+      padding: 0 8px;
+    }
+
+    .del-btn {
+      color: var(--muted);
+      width: 26px;
+      font-size: 0.95rem;
     }
 
     .empty {
@@ -499,6 +515,7 @@
 
     let currentTab = "daily";
     let sortHighToLow = true;
+    let editingId = null;
 
     const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
 
@@ -556,13 +573,36 @@
               </div>
             </div>
             <div class="expense-right">
+              <button class="step-btn" onclick="adjustAmount(${e.id}, -10)" aria-label="Decrease">-</button>
               <div class="expense-amount">${fmt(e.amount)}</div>
+              <button class="step-btn" onclick="adjustAmount(${e.id}, 10)" aria-label="Increase">+</button>
+              <button class="edit-btn" onclick="editExpense(${e.id})">Edit</button>
               <button class="del-btn" onclick="deleteExpense(${e.id})" aria-label="Delete">&times;</button>
             </div>
           </div>
         `;
       }).join("");
     }
+
+    window.adjustAmount = (id, delta) => {
+      const item = state.expenses.find(e => e.id === id);
+      if (!item) return;
+      item.amount = Math.max(1, item.amount + delta);
+      save();
+    };
+
+    window.editExpense = (id) => {
+      const item = state.expenses.find(e => e.id === id);
+      if (!item) return;
+      editingId = id;
+      document.querySelector("#expenseModal h2").textContent = "Edit expense";
+      document.getElementById("saveExpenseBtn").textContent = "Save";
+      document.getElementById("expTitle").value = item.title;
+      document.getElementById("expAmount").value = item.amount;
+      document.getElementById("expType").value = item.type;
+      document.getElementById("expCategory").value = item.category || "Other";
+      expenseModal.classList.add("open");
+    };
 
     window.deleteExpense = (id) => {
       state.expenses = state.expenses.filter(e => e.id !== id);
@@ -600,26 +640,45 @@
 
     const expenseModal = document.getElementById("expenseModal");
     document.getElementById("openExpenseBtn").addEventListener("click", () => {
+      editingId = null;
+      document.querySelector("#expenseModal h2").textContent = "Add expense";
+      document.getElementById("saveExpenseBtn").textContent = "Add";
       document.getElementById("expTitle").value = "";
       document.getElementById("expAmount").value = "";
       document.getElementById("expType").value = currentTab;
       expenseModal.classList.add("open");
     });
-    document.getElementById("closeExpenseBtn").addEventListener("click", () => expenseModal.classList.remove("open"));
+    document.getElementById("closeExpenseBtn").addEventListener("click", () => {
+      editingId = null;
+      expenseModal.classList.remove("open");
+    });
     document.getElementById("saveExpenseBtn").addEventListener("click", () => {
       const title = document.getElementById("expTitle").value.trim() || "Expense";
       const amount = Number(document.getElementById("expAmount").value);
       const type = document.getElementById("expType").value;
       const category = document.getElementById("expCategory").value;
       if (!amount || amount <= 0) return;
-      state.expenses.push({
-        id: Date.now(),
-        title,
-        amount,
-        type,
-        category,
-        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" })
-      });
+
+      if (editingId !== null) {
+        const item = state.expenses.find(e => e.id === editingId);
+        if (item) {
+          item.title = title;
+          item.amount = amount;
+          item.type = type;
+          item.category = category;
+        }
+        editingId = null;
+      } else {
+        state.expenses.push({
+          id: Date.now(),
+          title,
+          amount,
+          type,
+          category,
+          date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" })
+        });
+      }
+
       expenseModal.classList.remove("open");
       save();
     });
