@@ -1,34 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0f1115">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
   <title>Paisa</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #181b21;
-      --surface-2: #20242c;
-      --border: #262a33;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
+      --bg: #090d16;
+      --card: #121826;
+      --card-elevated: #192236;
+      --border: #24304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --violet: #8b5cf6;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #16223d 0%, var(--bg) 42%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 16px 88px;
+      padding: 18px 16px 96px;
       max-width: 480px;
       margin: 0 auto;
     }
@@ -37,597 +45,619 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .brand { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-    .date-pill {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .summary {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .summary-top {
+    .brand {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-    }
-
-    .summary-label { font-size: 13px; color: var(--muted); }
-    .summary-pct { font-size: 14px; font-weight: 600; }
-
-    .bar-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--ok);
-      border-radius: 999px;
-      transition: width 0.25s ease, background-color 0.25s ease;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      align-items: center;
       gap: 10px;
     }
 
-    .stat {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
     }
 
-    .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-    .stat-val { font-size: 15px; font-weight: 600; }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
 
-    .alert {
-      display: none;
-      margin-top: 12px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 500;
-      background: rgba(239, 68, 68, 0.12);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.25);
+    .date-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
+    /* Main Budget Overview Card */
+    .hero-card {
+      background: linear-gradient(145deg, #13203b 0%, #101727 100%);
+      border: 1px solid #2b3d63;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .hero-pct { font-size: 0.9rem; font-weight: 700; color: var(--green); }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .split-box {
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+    }
+
+    .split-box.left {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .split-box.left.over {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .split-box.spent {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .split-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .split-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .split-box.left .split-value { color: #34d399; }
+    .split-box.left.over .split-value { color: #fb7185; }
+    .split-box.spent .split-value { color: #fbbf24; }
+
+    .progress-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--cyan), var(--accent));
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+
+    .progress-fill.warn {
+      background: linear-gradient(90deg, var(--amber), #f97316);
+    }
+
+    .progress-fill.danger {
+      background: linear-gradient(90deg, #f97316, var(--red));
+    }
+
+    /* Secondary Stat Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .stat-card.blue::before { background: var(--accent); }
+    .stat-card.violet::before { background: var(--violet); }
+    .stat-card.cyan::before { background: var(--cyan); }
+    .stat-card.rose::before { background: var(--red); }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 1.15rem; font-weight: 700; }
+
+    /* Tabs */
     .controls {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
     .tabs {
       flex: 1;
-      display: flex;
-      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 3px;
+      padding: 4px;
     }
 
-    .tab {
-      flex: 1;
+    .tab-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 8px 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 0;
       border-radius: 9px;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .tab.active {
-      background: var(--surface-2);
-      color: var(--text);
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
     }
 
     .sort-btn {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      color: var(--muted);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px 12px;
       border-radius: 12px;
-      padding: 0 12px;
-      font-size: 12px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .list { display: flex; flex-direction: column; gap: 10px; }
+    /* Expense List */
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-    .card {
-      background: var(--surface);
+    .expense-item {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .card-info { min-width: 0; flex: 1; }
-    .card-name {
-      font-size: 15px;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 4px;
+    .expense-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .expense-title { font-size: 0.96rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .expense-meta { font-size: 0.76rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+
+    .cat-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
     }
 
-    .card-meta {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .cat-food { background: var(--amber-soft); color: #fbbf24; }
+    .cat-travel { background: var(--cyan-soft); color: #22d3ee; }
+    .cat-bills { background: var(--violet-soft); color: #a78bfa; }
+    .cat-shopping { background: var(--red-soft); color: #fb7185; }
+    .cat-other { background: var(--accent-soft); color: #60a5fa; }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .expense-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .expense-amount { font-size: 1rem; font-weight: 700; color: #f8fafc; }
 
-    .card-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .amt { font-size: 15px; font-weight: 600; min-width: 56px; text-align: right; }
-
-    .step {
+    .del-btn {
+      background: rgba(244, 63, 94, 0.14);
+      border: none;
+      color: #fb7185;
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 16px;
+      font-size: 1rem;
       cursor: pointer;
-    }
-
-    .edit-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 13px;
-      cursor: pointer;
-      padding: 4px;
     }
 
     .empty {
       text-align: center;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 0.9rem;
       padding: 36px 16px;
-      background: var(--surface);
+      background: var(--card);
       border: 1px dashed var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
     }
 
-    nav {
+    /* Bottom Action Bar */
+    .bottom-bar {
       position: fixed;
       bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 17, 21, 0.96);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    }
-
-    .nav-inner {
+      left: 50%;
+      transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      display: flex;
+      background: rgba(9, 13, 22, 0.9);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
       gap: 10px;
     }
 
-    .nav-btn {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 500;
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .nav-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .btn-secondary {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
-    .backdrop {
-      display: none;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--violet));
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 20;
+      z-index: 50;
     }
 
-    .backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
 
-    .sheet {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px 18px 0 0;
+    .modal {
       width: 100%;
       max-width: 480px;
-      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      background: var(--card);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 20px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .sheet h2 { font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+    .modal h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select {
+    label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+
+    input, select {
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 10px;
       padding: 11px 12px;
-      font-size: 15px;
+      border-radius: 12px;
+      font-size: 0.95rem;
       outline: none;
     }
 
-    .sheet-actions { display: flex; gap: 8px; margin-top: 16px; }
-    .sheet-actions button {
-      flex: 1;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
     }
-    .sheet-actions .save { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .sheet-actions .danger { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); background: transparent; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Paisa</div>
-    <div class="date-pill" id="todayLabel"></div>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>Paisa</h1>
+    </div>
+    <div class="date-pill" id="todayDate"></div>
   </header>
 
-  <section class="summary">
-    <div class="summary-top">
-      <span class="summary-label">Remaining balance</span>
-      <span class="summary-pct" id="pctLabel">0%</span>
+  <!-- Dedicated Total Spent & Money Left Section -->
+  <section class="hero-card">
+    <div class="hero-top">
+      <span class="hero-label">Budget overview</span>
+      <span class="hero-pct" id="usedPct">0% used</span>
     </div>
-    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-label">Total budget</div>
-        <div class="stat-val" id="budgetVal">₹0</div>
+
+    <div class="hero-split">
+      <div class="split-box left" id="leftBox">
+        <div class="split-title">Money Left</div>
+        <div class="split-value" id="moneyLeftVal">₹0</div>
       </div>
-      <div class="stat">
-        <div class="stat-label">Daily limit</div>
-        <div class="stat-val" id="limitVal">₹0/day</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Fixed bills</div>
-        <div class="stat-val" id="fixedVal">₹0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Daily spent</div>
-        <div class="stat-val" id="spentVal">₹0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Survival days</div>
-        <div class="stat-val" id="daysVal">1 day</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Left to spend</div>
-        <div class="stat-val" id="leftVal">₹0</div>
+      <div class="split-box spent">
+        <div class="split-title">Total Spent</div>
+        <div class="split-value" id="totalSpentVal">₹0</div>
       </div>
     </div>
-    <div class="alert" id="alertBox"></div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
   </section>
 
+  <!-- Secondary Stats -->
+  <section class="stats-grid">
+    <div class="stat-card blue">
+      <div class="stat-label">Total budget</div>
+      <div class="stat-val" id="totalBudgetVal">₹0</div>
+    </div>
+    <div class="stat-card violet">
+      <div class="stat-label">Daily limit</div>
+      <div class="stat-val" id="dailyLimitVal">₹0/day</div>
+    </div>
+    <div class="stat-card cyan">
+      <div class="stat-label">Daily spent</div>
+      <div class="stat-val" id="dailySpentVal">₹0</div>
+    </div>
+    <div class="stat-card rose">
+      <div class="stat-label">Fixed bills</div>
+      <div class="stat-val" id="fixedBillsVal">₹0</div>
+    </div>
+  </section>
+
+  <!-- Filter & Sort -->
   <div class="controls">
     <div class="tabs">
-      <button class="tab active" id="tabDaily" onclick="setTab('daily')">Daily</button>
-      <button class="tab" id="tabFixed" onclick="setTab('fixed')">Fixed bills</button>
+      <button class="tab-btn active" data-tab="daily">Daily</button>
+      <button class="tab-btn" data-tab="fixed">Fixed bills</button>
     </div>
-    <button class="sort-btn" id="sortBtn" onclick="toggleSort()">High–Low</button>
+    <button class="sort-btn" id="sortBtn">High–Low</button>
   </div>
 
-  <div class="list" id="itemList"></div>
+  <!-- Expenses -->
+  <div class="expense-list" id="expenseList"></div>
 
-  <nav>
-    <div class="nav-inner">
-      <button class="nav-btn" onclick="openBudgetSheet()">Budget & days</button>
-      <button class="nav-btn primary" onclick="openItemSheet()">Add expense</button>
-    </div>
-  </nav>
+  <!-- Bottom Buttons -->
+  <div class="bottom-bar">
+    <button class="btn btn-secondary" id="openBudgetBtn">Budget &amp; days</button>
+    <button class="btn btn-primary" id="openExpenseBtn">+ Add expense</button>
+  </div>
 
-  <div class="backdrop" id="budgetSheet" onclick="closeOnBackdrop(event, 'budgetSheet')">
-    <div class="sheet">
-      <h2>Budget & duration</h2>
-      <div class="field">
+  <!-- Budget Modal -->
+  <div class="modal-backdrop" id="budgetModal">
+    <div class="modal">
+      <h2>Set budget &amp; duration</h2>
+      <div>
         <label>Total budget (₹)</label>
-        <input type="number" id="inBudget" min="0" step="any" inputmode="decimal">
+        <input type="number" id="budgetInput" placeholder="e.g. 10000" min="0" />
       </div>
-      <div class="field">
-        <label>Days to cover (1–365)</label>
-        <input type="number" id="inDays" min="1" max="365" inputmode="numeric">
+      <div>
+        <label>Days to last</label>
+        <input type="number" id="daysInput" placeholder="e.g. 30" min="1" />
       </div>
-      <div class="sheet-actions">
-        <button onclick="closeSheet('budgetSheet')">Cancel</button>
-        <button class="save" onclick="saveBudget()">Save</button>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="closeBudgetBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveBudgetBtn">Save</button>
       </div>
     </div>
   </div>
 
-  <div class="backdrop" id="itemSheet" onclick="closeOnBackdrop(event, 'itemSheet')">
-    <div class="sheet">
-      <h2 id="itemSheetTitle">Add expense</h2>
-      <div class="field">
-        <label>Category</label>
-        <select id="inType">
+  <!-- Expense Modal -->
+  <div class="modal-backdrop" id="expenseModal">
+    <div class="modal">
+      <h2>Add expense</h2>
+      <div>
+        <label>Description</label>
+        <input type="text" id="expTitle" placeholder="e.g. Mess bill, Metro, Chai" />
+      </div>
+      <div>
+        <label>Amount (₹)</label>
+        <input type="number" id="expAmount" placeholder="e.g. 150" min="1" />
+      </div>
+      <div>
+        <label>Type</label>
+        <select id="expType">
           <option value="daily">Daily expense</option>
           <option value="fixed">Fixed bill</option>
         </select>
       </div>
-      <div class="field">
-        <label>Name</label>
-        <input type="text" id="inName" maxlength="32" placeholder="e.g., Recharge, Lunch">
+      <div>
+        <label>Category</label>
+        <select id="expCategory">
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Other">Other</option>
+        </select>
       </div>
-      <div class="field">
-        <label>Amount (₹)</label>
-        <input type="number" id="inAmt" min="0" step="any" inputmode="decimal">
-      </div>
-      <div class="sheet-actions">
-        <button class="danger" id="deleteBtn" onclick="deleteItem()" style="display:none;">Delete</button>
-        <button onclick="closeSheet('itemSheet')">Cancel</button>
-        <button class="save" onclick="saveItem()">Save</button>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="closeExpenseBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveExpenseBtn">Add</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "paisa_data_v1";
-    let state = { budget: 0, days: 1, items: [] };
-    let activeTab = "daily";
-    let sortHigh = true;
-    let editingId = null;
+    const STORAGE_KEY = "paisa_data_v2";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      budget: 0,
+      days: 30,
+      expenses: []
+    };
 
-    function fmt(n) {
-      const val = Number(n) || 0;
-      return "₹" + val.toLocaleString("en-IN", { maximumFractionDigits: 2 });
-    }
+    let currentTab = "daily";
+    let sortHighToLow = true;
 
-    function load() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.budget = Math.max(0, Number(parsed.budget) || 0);
-          state.days = Math.min(365, Math.max(1, parseInt(parsed.days, 10) || 1));
-          state.items = Array.isArray(parsed.items) ? parsed.items : [];
-        }
-      } catch (_) {}
-    }
+    const fmt = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+    document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-IN", {
+      weekday: "short", day: "numeric", month: "short"
+    });
 
     function save() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
     }
 
     function render() {
-      const now = new Date();
-      document.getElementById("todayLabel").textContent = now.toLocaleDateString("en-IN", {
-        day: "numeric", month: "short", weekday: "short"
-      });
+      const dailySpent = state.expenses.filter(e => e.type === "daily").reduce((s, e) => s + e.amount, 0);
+      const fixedSpent = state.expenses.filter(e => e.type === "fixed").reduce((s, e) => s + e.amount, 0);
+      const totalSpent = dailySpent + fixedSpent;
+      const moneyLeft = state.budget - totalSpent;
+      const days = Math.max(1, state.days || 1);
+      const dailyLimit = Math.max(0, state.budget - fixedSpent) / days;
+      const usedPct = state.budget > 0 ? Math.min(100, (totalSpent / state.budget) * 100) : 0;
 
-      const fixedTotal = state.items.filter(i => i.type === "fixed").reduce((s, i) => s + i.amount, 0);
-      const dailyTotal = state.items.filter(i => i.type === "daily").reduce((s, i) => s + i.amount, 0);
-      const usable = state.budget - fixedTotal;
-      const remaining = usable - dailyTotal;
-      const dailyLimit = usable > 0 ? usable / state.days : 0;
-      const pct = state.budget > 0 ? Math.max(0, Math.min(100, (remaining / state.budget) * 100)) : 0;
+      document.getElementById("totalSpentVal").textContent = fmt(totalSpent);
+      document.getElementById("moneyLeftVal").textContent = moneyLeft < 0 ? "-" + fmt(Math.abs(moneyLeft)) : fmt(moneyLeft);
+      document.getElementById("totalBudgetVal").textContent = fmt(state.budget);
+      document.getElementById("dailyLimitVal").textContent = fmt(dailyLimit) + "/day";
+      document.getElementById("dailySpentVal").textContent = fmt(dailySpent);
+      document.getElementById("fixedBillsVal").textContent = fmt(fixedSpent);
+      document.getElementById("usedPct").textContent = Math.round(usedPct) + "% used";
 
-      document.getElementById("pctLabel").textContent = pct.toFixed(1) + "%";
-      document.getElementById("budgetVal").textContent = fmt(state.budget);
-      document.getElementById("limitVal").textContent = fmt(dailyLimit) + "/day";
-      document.getElementById("fixedVal").textContent = fmt(fixedTotal);
-      document.getElementById("spentVal").textContent = fmt(dailyTotal);
-      document.getElementById("daysVal").textContent = state.days + (state.days === 1 ? " day" : " days");
-      document.getElementById("leftVal").textContent = fmt(Math.max(0, remaining));
+      const leftBox = document.getElementById("leftBox");
+      const progressFill = document.getElementById("progressFill");
+      leftBox.classList.toggle("over", moneyLeft < 0);
+      progressFill.style.width = usedPct + "%";
+      progressFill.className = "progress-fill" + (usedPct >= 90 ? " danger" : usedPct >= 65 ? " warn" : "");
 
-      const bar = document.getElementById("barFill");
-      bar.style.width = pct + "%";
-      bar.style.background = pct >= 50 ? "var(--ok)" : (pct >= 20 ? "var(--warn)" : "var(--bad)");
+      const filtered = state.expenses
+        .filter(e => e.type === currentTab)
+        .sort((a, b) => sortHighToLow ? b.amount - a.amount : a.amount - b.amount);
 
-      const alertBox = document.getElementById("alertBox");
-      const overDaily = dailyLimit > 0 && dailyTotal > dailyLimit;
-      if (remaining < 0) {
-        alertBox.style.display = "block";
-        alertBox.textContent = "Over total budget by " + fmt(-remaining);
-      } else if (overDaily) {
-        alertBox.style.display = "block";
-        alertBox.textContent = "Over daily limit (" + fmt(dailyTotal) + " / " + fmt(dailyLimit) + ")";
-      } else {
-        alertBox.style.display = "none";
-      }
-
-      const listEl = document.getElementById("itemList");
-      const filtered = state.items
-        .filter(i => i.type === activeTab)
-        .sort((a, b) => sortHigh ? b.amount - a.amount : a.amount - b.amount);
-
+      const list = document.getElementById("expenseList");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty">Nothing here yet.</div>`;
+        list.innerHTML = `<div class="empty">No ${currentTab === "daily" ? "daily expenses" : "fixed bills"} yet. Tap <strong>+ Add expense</strong> to start.</div>`;
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => {
-        const share = state.budget > 0 ? Math.round((item.amount / state.budget) * 100) : 0;
-        const statusColor = item.type === "daily" && overDaily ? "var(--bad)" : "var(--ok)";
-        const statusText = item.type === "daily"
-          ? (overDaily ? "Over daily limit" : "Within limit")
-          : `${share}% of budget`;
-
+      list.innerHTML = filtered.map(e => {
+        const catClass = "cat-" + (e.category || "other").toLowerCase();
         return `
-          <div class="card">
-            <div class="card-info">
-              <div class="card-name">${escapeHtml(item.name)}</div>
-              <div class="card-meta">
-                <span class="status-dot" style="background:${statusColor}"></span>
-                <span>${statusText}</span>
+          <div class="expense-item">
+            <div class="expense-left">
+              <div class="expense-title">${e.title}</div>
+              <div class="expense-meta">
+                <span class="cat-badge ${catClass}">${e.category || "Other"}</span>
+                <span>${e.date}</span>
               </div>
             </div>
-            <div class="card-right">
-              <button class="step" onclick="stepItem(${item.id}, -10)">−</button>
-              <span class="amt">${fmt(item.amount)}</span>
-              <button class="step" onclick="stepItem(${item.id}, 10)">+</button>
-              <button class="edit-btn" onclick="openItemSheet(${item.id})">Edit</button>
+            <div class="expense-right">
+              <div class="expense-amount">${fmt(e.amount)}</div>
+              <button class="del-btn" onclick="deleteExpense(${e.id})" aria-label="Delete">&times;</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    function setTab(tab) {
-      activeTab = tab;
-      document.getElementById("tabDaily").classList.toggle("active", tab === "daily");
-      document.getElementById("tabFixed").classList.toggle("active", tab === "fixed");
-      render();
-    }
-
-    function toggleSort() {
-      sortHigh = !sortHigh;
-      document.getElementById("sortBtn").textContent = sortHigh ? "High–Low" : "Low–High";
-      render();
-    }
-
-    function stepItem(id, delta) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      item.amount = Math.max(0, item.amount + delta);
+    window.deleteExpense = (id) => {
+      state.expenses = state.expenses.filter(e => e.id !== id);
       save();
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById("sortBtn").addEventListener("click", (e) => {
+      sortHighToLow = !sortHighToLow;
+      e.target.textContent = sortHighToLow ? "High–Low" : "Low–High";
       render();
-    }
+    });
 
-    function openBudgetSheet() {
-      document.getElementById("inBudget").value = state.budget;
-      document.getElementById("inDays").value = state.days;
-      document.getElementById("budgetSheet").classList.add("open");
-    }
-
-    function saveBudget() {
-      const b = Math.max(0, Number(document.getElementById("inBudget").value) || 0);
-      const d = Math.min(365, Math.max(1, parseInt(document.getElementById("inDays").value, 10) || 1));
-      state.budget = b;
-      state.days = d;
+    const budgetModal = document.getElementById("budgetModal");
+    document.getElementById("openBudgetBtn").addEventListener("click", () => {
+      document.getElementById("budgetInput").value = state.budget || "";
+      document.getElementById("daysInput").value = state.days || 30;
+      budgetModal.classList.add("open");
+    });
+    document.getElementById("closeBudgetBtn").addEventListener("click", () => budgetModal.classList.remove("open"));
+    document.getElementById("saveBudgetBtn").addEventListener("click", () => {
+      state.budget = Number(document.getElementById("budgetInput").value) || 0;
+      state.days = Math.max(1, Number(document.getElementById("daysInput").value) || 30);
+      budgetModal.classList.remove("open");
       save();
-      closeSheet("budgetSheet");
-      render();
-    }
+    });
 
-    function openItemSheet(id = null) {
-      editingId = id;
-      const del = document.getElementById("deleteBtn");
-      if (id === null) {
-        document.getElementById("itemSheetTitle").textContent = "Add expense";
-        document.getElementById("inType").value = activeTab;
-        document.getElementById("inName").value = "";
-        document.getElementById("inAmt").value = "";
-        del.style.display = "none";
-      } else {
-        const item = state.items.find(i => i.id === id);
-        if (!item) return;
-        document.getElementById("itemSheetTitle").textContent = "Edit expense";
-        document.getElementById("inType").value = item.type;
-        document.getElementById("inName").value = item.name;
-        document.getElementById("inAmt").value = item.amount;
-        del.style.display = "block";
-      }
-      document.getElementById("itemSheet").classList.add("open");
-    }
-
-    function saveItem() {
-      const type = document.getElementById("inType").value;
-      const name = document.getElementById("inName").value.trim();
-      const amount = Math.max(0, Number(document.getElementById("inAmt").value) || 0);
-      if (!name) return;
-
-      if (editingId === null) {
-        state.items.push({ id: Date.now(), type, name, amount });
-      } else {
-        const item = state.items.find(i => i.id === editingId);
-        if (item) { item.type = type; item.name = name; item.amount = amount; }
-      }
+    const expenseModal = document.getElementById("expenseModal");
+    document.getElementById("openExpenseBtn").addEventListener("click", () => {
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expAmount").value = "";
+      document.getElementById("expType").value = currentTab;
+      expenseModal.classList.add("open");
+    });
+    document.getElementById("closeExpenseBtn").addEventListener("click", () => expenseModal.classList.remove("open"));
+    document.getElementById("saveExpenseBtn").addEventListener("click", () => {
+      const title = document.getElementById("expTitle").value.trim() || "Expense";
+      const amount = Number(document.getElementById("expAmount").value);
+      const type = document.getElementById("expType").value;
+      const category = document.getElementById("expCategory").value;
+      if (!amount || amount <= 0) return;
+      state.expenses.push({
+        id: Date.now(),
+        title,
+        amount,
+        type,
+        category,
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" })
+      });
+      expenseModal.classList.remove("open");
       save();
-      closeSheet("itemSheet");
-      setTab(type);
-    }
-
-    function deleteItem() {
-      if (editingId === null) return;
-      state.items = state.items.filter(i => i.id !== editingId);
-      save();
-      closeSheet("itemSheet");
-      render();
-    }
-
-    function closeSheet(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function closeOnBackdrop(e, id) {
-      if (e.target.id === id) closeSheet(id);
-    }
+    });
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
-    load();
     render();
   </script>
 </body>
